@@ -8,6 +8,7 @@ The company has contracts with 200 customers across 58 routes. Management board 
 * Are company's trucks and fuel costs under control?
 
 ## Key insights
+## Dashboard overview
 ## Data
 12 CSV files on trips, loads, delivery events, fuel purchases, trucks and customers. 
 
@@ -21,3 +22,6 @@ Tables used:
   * `fuel_purchases`: Fuel transactions, prices, locations.
   * `truck_utilization_metrics`: Monthly performance summaries per drive.
   * `trucks`: Fleet equipment details, acquisition info, status.
+
+## Approach
+## Data quality findings and decisions
