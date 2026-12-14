@@ -11,4 +11,13 @@ The company has contracts with 200 customers across 58 routes. Management board 
 ## Data
 12 CSV files on trips, loads, delivery events, fuel purchases, trucks and customers. 
 
-Tables used: `loads`, `trips`, `delivery_events`, `routes`, `facilities`, `customers`, `fuel_purchases`, `truck_utilization_metrics`, `trucks`.
+Tables used: 
+  * `loads`: Shipment details, revenue, booking type.
+  * `trips`: Actual trip performance, fuel consumption, duration.
+  * `delivery_events`: Pickup/delivery timestamps, detention, on-time status.
+  * `routes`: Origin-destination pairs, distances, rate structures.
+  * `facilities`: Terminal and warehouse locations, capacity.
+  * `customers`: Customer accounts, contract types, revenue potential.
+  * `fuel_purchases`: Fuel transactions, prices, locations.
+  * `truck_utilization_metrics`: Monthly performance summaries per drive.
+  * `trucks`: Fleet equipment details, acquisition info, status.
