@@ -1,6 +1,8 @@
 # 📊 Logistics KPI Dashboard (SQL + Power BI)
 A report project on a trucking company using SQL and three-tire Power BI dashboard: results, process and operational KPIs. 
 
+Dashboard: https://app.powerbi.com/links/x1VTt_KwjF?ctid=1dd71fe7-08b2-4aeb-aa8f-b276a64f6884&pbi_source=linkShare&bookmarkGuid=7e8bc425-71ff-4f90-b140-15a4f0ee67ba
+
 ## Business context
 The company has contracts with 200 customers across 58 routes. Management board wants to know:
 * How reliable are our deliveries, and where do delays and detention come from?
