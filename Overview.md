@@ -28,8 +28,8 @@ The company has contracts with 200 customers across 58 routes. Management board 
 ## Data Preparation and Quality
 ### Preparation in SQL
 * Built two fact views, each with one clear grain:
-  * **vw_trip_fact**: one row per trip, with total revenue, estimated fuel cost and margin after fuel.
-  * **vw_delivery_fact**: one row per pickup or delivery event, with delay in minutes and on-time / late flags
+  * **trip_fact**: one row per trip, with total revenue, estimated fuel cost and margin after fuel.
+  * **delivery_fact**: one row per pickup or delivery event, with delay in minutes and on-time / late flags
 * The two views are kept separate on purpose: every trip has exactly two events, so joining them and summing revenue would double it.
 * There are 0 duplication keys and 0 orphan records among tables used to make fact tables (loads, trips and delivery_events).
 * On-time flag falls under +/- 2 hour window (only 11 of 170,820 rows differ, due to rounding to seconds).
