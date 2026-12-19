@@ -10,9 +10,8 @@ The company has contracts with 200 customers across 58 routes. Management board 
 * Are company's trucks and fuel costs under control?
 
 ## Data
-12 CSV files on trips, loads, delivery events, fuel purchases, trucks and customers. 
+The 12 source CSV files were consolidated into 7 analytical tables used in the SQL transformation.
 
-7 tables are used: 
 | Table | Content & Key Fields |
 | :--- | :--- |
 | **loads** | Shipment details, revenue, booking type |
