@@ -7,8 +7,6 @@ The company has contracts with 200 customers across 58 routes. Management board 
 * Which routes and customers are the most profitable?
 * Are company's trucks and fuel costs under control?
 
-## Key insights
-## Dashboard overview
 ## Data
 12 CSV files on trips, loads, delivery events, fuel purchases, trucks and customers. 
 
@@ -35,6 +33,8 @@ The company has contracts with 200 customers across 58 routes. Management board 
 * On-time flag falls under +/- 2 hour window (only 11 of 170,820 rows differ, due to rounding to seconds).
 ### Data model in PowerBI
 * Star schema with two fact tables (`trip_fact`, `delivery_fact`) and shared dimensions (`Date`, `routes`, `customers`, `facilities`). All relationships are one-to-many from dimension to fact, single filter direction. The two fact tables are not linked directly; they meet through the shared dimensions. Measures are kept in a separate _Measures table.
+
+<img width="868" height="455" alt="Scherm­afbeelding 2026-12-19 om 13 34 50" src="https://github.com/user-attachments/assets/9fa6174c-bce2-4f0a-9bdb-80455a757db0" />
 
 ---
 
@@ -75,3 +75,30 @@ SWITCH(TRUE(),
     "Long (>1,500 mi)")
 ```
 ---
+
+## Data Visualization
+
+<img width="1240" height="715" alt="Scherm­afbeelding 2026-12-19 om 13 36 32" src="https://github.com/user-attachments/assets/05269dd2-a660-4651-b6a9-b805d83d7f43" />
+
+<img width="1244" height="699" alt="Scherm­afbeelding 2026-12-19 om 13 36 12" src="https://github.com/user-attachments/assets/c856a128-6da3-4990-8ebc-7fb6fd599b1f" />
+
+---
+## Key Insights
+
+### 1. Service performance
+* Delivery is the weak link. Only 44.6% of deliveries arrive within 2 hours of the scheduled time, compared with 66.7% for pickups, and neither has improved over the three years.
+* The problem is lateness, not early arrival. 44% of deliveries arrive more than 2 hours late, and about half of those are more than 4 hours late. Only 11% arrive too early.
+* Detention at delivery averages 107 minutes, about 30 minutes longer than at pickup.
+### 2. Financial performance
+* Revenue is flat: about $99-100M per year (around $8.3M per month) and revenue per mile stays at about $2.44.
+* Margin after fuel rose from 73.3% to 76.9%, driven entirely by cost: fuel cost per mile fell 13% ($0.65 to $0.57), not by better pricing.
+### 3. Route profitability
+* Price per mile decides route margin. Fuel cost per mile is almost identical on every route ($0.60-0.61), so margin moves one-to-one with price per mile (correlation 0.98 across routes).
+* Revenue per mile ranges from $1.70 (Charlotte - Denver) to $3.62 (Philadelphia - New York).
+* Short routes earn the most per mile but barely matter for revenue: routes under 500 miles earn $2.73 per mile but bring only 1.6% of revenue. Long routes (over 1,500 miles) bring 67% of revenue at $2.43 per mile.
+
+## Recommendations
+* Make delivery punctuality the main operational KPI. Investigate the delivery leg first (transit time assumptions, appointment slots, detention at receiving facilities), since pickup performance is much better.
+* Do not rely on fuel prices to protect margin. The margin improvement came from cheaper fuel and can reverse; review price per mile on the lowest-priced long routes, where most revenue is earned.
+* Review rates on the bottom routes in the route table (for example Charlotte - Denver at $1.70 per mile) against the network average of $2.45.
+
