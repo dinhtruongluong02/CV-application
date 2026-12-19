@@ -48,7 +48,7 @@ Total Revenue = SUM (trip_fact[total_revenue])
 Revenue per Mile = DIVIDE ([Total Revenue], SUM ( trip_fact[actual_distance_miles]))
 
 Fuel Cost per Mile =
-DIVIDE(SUM( trip_fact[est_fuel_cost]), SUM (trip_fact[actual_distance_miles]))
+DIVIDE(SUM(trip_fact[est_fuel_cost]), SUM (trip_fact[actual_distance_miles]))
 
 // ratio of totals, not an average of trip-level percentages
 Margin after Fuel pct =
@@ -62,15 +62,13 @@ On-Time Pickup =
 CALCULATE (AVERAGE(delivery_fact[is_on_time]), delivery_fact[event_type] = "Pickup")
 
 // Calculated columns
-Delay Bucket =                        // delivery_fact
-SWITCH(TRUE(),
+Delay Bucket = SWITCH(TRUE(),
     delivery_fact[delay_min] <-120, "Early > 2h",
     delivery_fact[delay_min] <= 120, "On time (±2h)",
     delivery_fact[delay_min] <= 240, "Late 2-4h",
     "Late > 4h")
 
-Distance Band =                       // routes
-SWITCH(TRUE(),
+Distance Band = SWITCH(TRUE(),
     routes[typical_distance_miles] < 500, "Short (<500 mi)",
     routes[typical_distance_miles] <= 1500, "Medium (500-1,500 mi)",
     "Long (>1,500 mi)")
