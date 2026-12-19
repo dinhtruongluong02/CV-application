@@ -93,7 +93,7 @@ SWITCH(TRUE(),
 * Revenue is flat: about $99-100M per year (around $8.3M per month) and revenue per mile stays at about $2.44.
 * Margin after fuel rose from 73.3% to 76.9%, driven entirely by cost: fuel cost per mile fell 13% ($0.65 to $0.57), not by better pricing.
 ### 3. Route profitability
-* Price per mile decides route margin. Fuel cost per mile is almost identical on every route ($0.60-0.61), so margin moves one-to-one with price per mile (correlation 0.98 across routes).
+* Price per mile decides route margin. Fuel cost per mile is almost identical on every route ($0.60-0.61), so margin moves one-to-one with price per mile.
 * Revenue per mile ranges from $1.70 (Charlotte - Denver) to $3.62 (Philadelphia - New York).
 * Short routes earn the most per mile but barely matter for revenue: routes under 500 miles earn $2.73 per mile but bring only 1.6% of revenue. Long routes (over 1,500 miles) bring 67% of revenue at $2.43 per mile.
 
