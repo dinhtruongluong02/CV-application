@@ -1,7 +1,7 @@
 SELECT *
 FROM delivery_events 
 LIMIT 20;
-(#This can apply to other tables to check their overview)
+#(This can apply to other tables to check their overview)
 
 #Check null value in important tables
 SELECT 'trips' AS tbl, 'driver_id' AS col, COUNT(*) - COUNT(driver_id) AS missing, COUNT(*) AS total FROM trips
