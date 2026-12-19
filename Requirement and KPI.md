@@ -38,12 +38,12 @@
 
 ## KPI definitions
 
-| KPI | Definition | Formula | Source |
-| :--- | :--- | :--- | :--- |
+| KPI | Definition |
+| :--- | :--- |
 | **Total Revenue** | Linehaul revenue + fuel surcharge + accessorial charges |
 | **Margin after Fuel %** | Revenue left after estimated fuel cost |
-| **On-Time Delivery %** | Deliveries that arrive within 2 hours (early or late) of the scheduled time | on-time delivery events / all delivery events |
-| **On-Time Pickup %** | Same as above, for pickups | on-time pickup events / all pickup events |
+| **On-Time Delivery %** | Deliveries that arrive within 2 hours (early or late) of the scheduled time (on-time delivery events / all delivery events) |
+| **On-Time Pickup %** | Same as above, for pickups (on-time pickup events / all pickup events) |
 | **Revenue per Mile** | Revenue per mile driven |
 | **Fuel Cost per Mile** | Estimated fuel cost per mile driven |
 | **Avg Detention** | Average waiting time at a facility | 
