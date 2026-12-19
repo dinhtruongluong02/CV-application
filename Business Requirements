@@ -1,0 +1,57 @@
+# Business Requirements and KPI Dictionary: Logistics KPI Dashboard
+
+## Background
+
+The company has operational and financial data spread over several systems (loads, trips, delivery events, fuel cards) but no single view that connects revenue, cost and service level. Management wants one report for monthly review, and logistics managers want to see where performance can be improved.
+
+---
+
+## Users and needs
+
+| User | Need |
+| :--- | :--- |
+| **Management** | Revenue, margin and on-time performance |
+| **Logistics manager** | Route performance (delays, on-time, which route is worst/best) |
+| **Commercial / pricing** | Which routes earn the most and least per mile |
+
+## Requirements
+
+| # | Requirement |
+| :--- | :--- |
+| R1 | Show the KPIs defined in the KPI dictionary below |
+| R2 | Filter by year and customer type; route page filterable by route length |
+| R3 | Pickup and delivery performance |
+| R4 | Route-level detail table |
+| R5 | Numbers reconcile with the source data (revenue total, row counts) |
+| R6 | Key findings written on the report |
+
+---
+
+## KPI dictionary
+
+**Result KPI**: monthly management reporting, shows the outcome. **Process KPI**: logistics follow-up, explains the outcome.
+
+| # | KPI | Tier | Better when | 2022-2024 |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Total Revenue | Result | Higher | $298.6M |
+| 2 | Margin after Fuel % | Result | Higher | 75.3% |
+| 3 | On-Time Delivery % | Result | Higher | 44.6% |
+| 4 | On-Time Pickup % | Process | Higher | 66.7% |
+| 5 | Revenue per Mile | Process | Higher | $2.45 |
+| 6 | Fuel Cost per Mile | Process | Lower | $0.61 |
+| 7 | Avg Detention (min) | Process | Lower | 91.5 |
+| 8 | Delivery Timing Distribution | Process | More "on time" | 11.0% early, 44.6% on time, 44.4% late |
+
+## KPI definitions
+
+| KPI | Definition | Formula | Source |
+| :--- | :--- | :--- | :--- |
+| **Total Revenue** | Linehaul revenue + fuel surcharge + accessorial charges | `SUM(total_revenue)` | `vw_trip_fact` |
+| **Margin after Fuel %** | Revenue left after estimated fuel cost | `SUM(margin_after_fuel) / SUM(total_revenue)` | `vw_trip_fact` |
+| **On-Time Delivery %** | Deliveries that arrive within 2 hours (early or late) of the scheduled time | on-time delivery events / all delivery events | `vw_delivery_fact` |
+| **On-Time Pickup %** | Same as above, for pickups | on-time pickup events / all pickup events | `vw_delivery_fact` |
+| **Revenue per Mile** | Revenue per mile driven | `SUM(total_revenue) / SUM(actual_distance_miles)` | `vw_trip_fact` |
+| **Fuel Cost per Mile** | Estimated fuel cost per mile driven | `SUM(est_fuel_cost) / SUM(actual_distance_miles)` | `vw_trip_fact` |
+| **Avg Detention** | Average waiting time at a facility | `AVERAGE(detention_minutes)` | `vw_delivery_fact` |
+| **Delivery Timing Distribution** | Share of deliveries that are early > 2h, on time, late 2-4h, late > 4h | count per `Delay Bucket` / all deliveries | `vw_delivery_fact` |
+
